@@ -96,9 +96,8 @@ const youtubeVideos: SocialVideo[] = [
   },
 ];
 
-// Instagram currently has profile-level links in the project. Instagram does not
-// expose a reliable autoplay video stream from a profile URL, so add a direct
-// MP4/WebM URL here when the final reel files are available.
+// Direct MP4 files let the Instagram-style cards use the same muted inline
+// preview and full-screen player as the YouTube cards.
 const instagramVideos: SocialVideo[] = [
   {
     id: 'instagram-medical-explanation',
@@ -110,6 +109,7 @@ const instagramVideos: SocialVideo[] = [
     thumbnail: '/images/doctors/dr-santoshi.jpg',
     objectPosition: '50% 25%',
     href: 'https://www.instagram.com/thebirthwave/',
+    videoSrc: 'https://pub-ba933b02bb9744acbfffe1c739300bb7.r2.dev/birthwave-websites/Videos/insta1.mp4',
   },
   {
     id: 'instagram-pelvic-physio',
@@ -121,6 +121,7 @@ const instagramVideos: SocialVideo[] = [
     thumbnail: '/images/doctors/dr-adithi.jpg',
     objectPosition: '50% 20%',
     href: 'https://www.instagram.com/thebirthwave/',
+    videoSrc: 'https://pub-ba933b02bb9744acbfffe1c739300bb7.r2.dev/birthwave-websites/Videos/insta2.mp4',
   },
   {
     id: 'instagram-pregnancy-birth',
@@ -132,6 +133,7 @@ const instagramVideos: SocialVideo[] = [
     thumbnail: '/images/clinic/consultation.webp',
     objectPosition: '50% 50%',
     href: 'https://www.instagram.com/thebirthwave/',
+    videoSrc: 'https://pub-ba933b02bb9744acbfffe1c739300bb7.r2.dev/birthwave-websites/Videos/insta3.mp4',
   },
   {
     id: 'instagram-consultation',
@@ -143,17 +145,16 @@ const instagramVideos: SocialVideo[] = [
     thumbnail: '/images/clinic/first-consultation.webp',
     objectPosition: '50% 45%',
     href: 'https://www.instagram.com/thebirthwave/',
+    videoSrc: 'https://pub-ba933b02bb9744acbfffe1c739300bb7.r2.dev/birthwave-websites/Videos/insta4.mp4',
   },
 ];
 
-// Only videos with real individual video URLs are rendered in the carousel.
-// Profile-only social links are intentionally excluded until direct Reel URLs are available.
-const mediaItems: SocialVideo[] = [...youtubeVideos];
+const mediaItems: SocialVideo[] = [...youtubeVideos, ...instagramVideos];
 
-const getYouTubeInlineUrl = (video: SocialVideo) => {
+const getYouTubeUrl = (video: SocialVideo, muted = true) => {
   const url = new URL(`https://www.youtube.com/embed/${video.youtubeId}`);
   url.searchParams.set('autoplay', '1');
-  url.searchParams.set('mute', '1');
+  url.searchParams.set('mute', muted ? '1' : '0');
   url.searchParams.set('controls', '0');
   url.searchParams.set('loop', '1');
   url.searchParams.set('playlist', video.youtubeId || '');
@@ -198,7 +199,7 @@ const InlinePreview: React.FC<{ item: SocialVideo; isActive: boolean }> = ({ ite
     return (
       <iframe
         className="social-video-inline-frame"
-        src={getYouTubeInlineUrl(item)}
+        src={getYouTubeUrl(item)}
         title={`${item.title} preview`}
         loading="lazy"
         tabIndex={-1}
@@ -266,13 +267,12 @@ const VideoModal: React.FC<{ item: SocialVideo; onDismiss: () => void }> = ({ it
           poster={item.thumbnail}
           controls
           autoPlay
-          muted
           playsInline
         />
       ) : item.platform === 'youtube' && item.youtubeId ? (
         <iframe
           className="social-video-modal-frame"
-          src={getYouTubeInlineUrl(item).replace('controls=0', 'controls=1')}
+          src={getYouTubeUrl(item, false).replace('controls=0', 'controls=1')}
           title={item.title}
           allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
           allowFullScreen
