@@ -150,7 +150,7 @@ const instagramVideos: SocialVideo[] = [
   {
     id: 'instagram-education-5',
     platform: 'instagram',
-    title: 'Vaginismus Education: Part 5',
+    title: 'Support When Intimacy Feels Difficult',
     topic: 'Support & guidance',
     speaker: 'The BirthWave Care Team',
     speakerRole: 'Vaginismus education',
@@ -162,7 +162,7 @@ const instagramVideos: SocialVideo[] = [
   {
     id: 'instagram-education-6',
     platform: 'instagram',
-    title: 'Vaginismus Education: Part 6',
+    title: 'Understanding Painful Penetration',
     topic: 'Support & guidance',
     speaker: 'The BirthWave Care Team',
     speakerRole: 'Vaginismus education',
@@ -174,7 +174,7 @@ const instagramVideos: SocialVideo[] = [
   {
     id: 'instagram-education-7',
     platform: 'instagram',
-    title: 'Vaginismus Education: Part 7',
+    title: 'When Fear or Anxiety Gets in the Way',
     topic: 'Support & guidance',
     speaker: 'The BirthWave Care Team',
     speakerRole: 'Vaginismus education',
@@ -186,7 +186,7 @@ const instagramVideos: SocialVideo[] = [
   {
     id: 'instagram-education-8',
     platform: 'instagram',
-    title: 'Vaginismus Education: Part 8',
+    title: 'You Do Not Have to Manage This Alone',
     topic: 'Support & guidance',
     speaker: 'The BirthWave Care Team',
     speakerRole: 'Vaginismus education',
@@ -198,7 +198,7 @@ const instagramVideos: SocialVideo[] = [
   {
     id: 'instagram-education-9',
     platform: 'instagram',
-    title: 'Vaginismus Education: Part 9',
+    title: 'Your Concerns Deserve to Be Heard',
     topic: 'Support & guidance',
     speaker: 'The BirthWave Care Team',
     speakerRole: 'Vaginismus education',
@@ -210,7 +210,7 @@ const instagramVideos: SocialVideo[] = [
   {
     id: 'instagram-education-10',
     platform: 'instagram',
-    title: 'Vaginismus Education: Part 10',
+    title: 'A Gentle Place to Begin Your Care',
     topic: 'Support & guidance',
     speaker: 'The BirthWave Care Team',
     speakerRole: 'Vaginismus education',
