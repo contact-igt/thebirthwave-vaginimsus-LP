@@ -25,76 +25,8 @@ type SocialVideo = {
   href: string;
   youtubeId?: string;
   videoSrc?: string;
+  duration?: string;
 };
-
-const youtubeVideos: SocialVideo[] = [
-  {
-    id: 'youtube-what-is-vaginismus',
-    platform: 'youtube',
-    title: 'What Is Vaginismus?',
-    topic: 'Start here',
-    speaker: 'Dr. Santoshi Nandigam',
-    speakerRole: 'Obstetrician & Gynaecologist',
-    thumbnail: '/images/services/778c833a-191e-420c-8389-1e74e8c8fd7a.png',
-    href: 'https://www.youtube.com/watch?v=18VRfLcGT8E',
-    youtubeId: '18VRfLcGT8E',
-  },
-  {
-    id: 'youtube-recovery',
-    platform: 'youtube',
-    title: 'Understanding Vaginismus and Recovery',
-    topic: 'Recovery',
-    speaker: 'Dr. Santoshi Nandigam',
-    speakerRole: 'Obstetrician & Gynaecologist',
-    thumbnail: '/images/services/b3715b52-c307-457a-ac75-80f400a2a903.png',
-    href: 'https://www.youtube.com/watch?v=cIdZFcD4ViQ',
-    youtubeId: 'cIdZFcD4ViQ',
-  },
-  {
-    id: 'youtube-painful-intimacy',
-    platform: 'youtube',
-    title: 'Why Does Intimacy Feel Painful?',
-    topic: 'Pain & symptoms',
-    speaker: 'Dr. Santoshi Nandigam',
-    speakerRole: 'Obstetrician & Gynaecologist',
-    thumbnail: '/images/services/d72d8770-a11b-4610-87e5-c36ca0467416.png',
-    href: 'https://www.youtube.com/watch?v=W9taElo392U',
-    youtubeId: 'W9taElo392U',
-  },
-  {
-    id: 'youtube-pelvic-floor',
-    platform: 'youtube',
-    title: 'Vaginismus and the Pelvic Floor',
-    topic: 'Pelvic floor',
-    speaker: 'Dr. Adithi Nair',
-    speakerRole: 'Pelvic-Floor Physiotherapist',
-    thumbnail: '/images/services/c70987ee-3483-4ebe-851d-e454f06589c5.png',
-    href: 'https://www.youtube.com/watch?v=Jl7r4gMAxiU',
-    youtubeId: 'Jl7r4gMAxiU',
-  },
-  {
-    id: 'youtube-vaginismus-care',
-    platform: 'youtube',
-    title: 'Pain During Intimacy and Vaginismus Care',
-    topic: 'Care & recovery',
-    speaker: 'Dr. Aditi (PT)',
-    speakerRole: 'Pelvic-Floor Physiotherapist',
-    thumbnail: '/images/clinic/education.webp',
-    href: 'https://www.youtube.com/watch?v=P29TlC9lDz0',
-    youtubeId: 'P29TlC9lDz0',
-  },
-  {
-    id: 'youtube-tampons-vaginismus',
-    platform: 'youtube',
-    title: 'Can You Use Tampons and Still Have Vaginismus?',
-    topic: 'Common questions',
-    speaker: 'The BirthWave Care Team',
-    speakerRole: 'Vaginismus education',
-    thumbnail: '/images/services/2ab5686a-7b8c-4c06-b83b-417dffb3d515.png',
-    href: 'https://www.youtube.com/shorts/euwj9YnQzUQ',
-    youtubeId: 'euwj9YnQzUQ',
-  },
-];
 
 // Direct MP4 files let the Instagram-style cards use the same muted inline
 // preview and full-screen player as the YouTube cards.
@@ -102,8 +34,9 @@ const instagramVideos: SocialVideo[] = [
   {
     id: 'instagram-medical-explanation',
     platform: 'instagram',
-    title: 'What Actually Is Vaginismus?',
+    title: 'What Actually Is Vaginismus? It Is Not “In Your Head”',
     topic: 'Medical explanation',
+    duration: '1:15',
     speaker: 'Dr. Santoshi Nandigam',
     speakerRole: 'Founder · Obstetrician & Gynaecologist',
     thumbnail: '/images/doctors/dr-santoshi.jpg',
@@ -114,8 +47,9 @@ const instagramVideos: SocialVideo[] = [
   {
     id: 'instagram-pelvic-physio',
     platform: 'instagram',
-    title: 'How Pelvic Floor Physiotherapy Helps',
-    topic: 'Pelvic physio',
+    title: 'How Pelvic Floor Physiotherapy Helps Muscles Relax',
+    topic: 'Pelvic Physio & Rehab',
+    duration: '1:45',
     speaker: 'Dr. Adithi Nair',
     speakerRole: 'Pelvic-Floor Physiotherapist',
     thumbnail: '/images/doctors/dr-adithi.jpg',
@@ -126,8 +60,9 @@ const instagramVideos: SocialVideo[] = [
   {
     id: 'instagram-pregnancy-birth',
     platform: 'instagram',
-    title: 'Can You Conceive & Deliver Naturally?',
+    title: 'Can You Conceive & Deliver Naturally with Vaginismus?',
     topic: 'Pregnancy & birth',
+    duration: '1:30',
     speaker: 'Dr. Santoshi Nandigam',
     speakerRole: 'Founder · Obstetrician & Gynaecologist',
     thumbnail: '/images/clinic/consultation.webp',
@@ -138,8 +73,9 @@ const instagramVideos: SocialVideo[] = [
   {
     id: 'instagram-consultation',
     platform: 'instagram',
-    title: 'Will There Be an Internal Exam?',
+    title: 'First Consultation Fear: Will There Be an Internal Exam?',
     topic: 'Consent & safety',
+    duration: '1:10',
     speaker: 'Dr. Adithi Nair',
     speakerRole: 'Pelvic-Floor Physiotherapist',
     thumbnail: '/images/clinic/first-consultation.webp',
@@ -221,7 +157,8 @@ const instagramVideos: SocialVideo[] = [
   },
 ];
 
-const mediaItems: SocialVideo[] = [...youtubeVideos, ...instagramVideos];
+// YouTube resources have their own detailed section after the care team.
+const mediaItems: SocialVideo[] = instagramVideos;
 
 const getYouTubeUrl = (video: SocialVideo, muted = true) => {
   const url = new URL(`https://www.youtube.com/embed/${video.youtubeId}`);
@@ -381,15 +318,16 @@ const MediaCard: React.FC<{ item: SocialVideo; allowInlinePreview: boolean; onPl
     <button type="button" className="social-video-visual" onClick={() => onPlay(item)} aria-label={`Play ${item.title}`}>
       <InlinePreview item={item} isActive={allowInlinePreview} />
       <span className="social-video-scrim" aria-hidden="true" />
-      <span className="social-video-source"><Play size={13} fill="currentColor" aria-hidden="true" /> Watch video</span>
-      {allowInlinePreview && (item.platform === 'youtube' || item.videoSrc) && <span className="social-video-muted"><VolumeX size={13} /> Muted preview</span>}
-    </button>
-    <div className="social-video-card-body">
       <span className="social-video-topic">{item.topic}</span>
-      <h3>{item.title}</h3>
-      <p>{item.speaker}</p>
-      <span className="social-video-role">{item.speakerRole}</span>
-    </div>
+      {item.duration && <span className="social-video-duration">{item.duration}</span>}
+      <span className="social-video-play" aria-hidden="true"><Play size={23} fill="currentColor" /></span>
+      <span className="social-video-caption">
+        <strong>{item.title}</strong>
+        <span className="social-video-speaker">{item.speaker}</span>
+        <small>{item.speakerRole}</small>
+        <span className="social-video-watch"><Instagram size={14} aria-hidden="true" /> Watch on Instagram <ExternalLink size={13} aria-hidden="true" /></span>
+      </span>
+    </button>
   </article>
 );
 
@@ -444,9 +382,10 @@ export const SocialVideoCarousel: React.FC = () => {
     <section id="social-video-carousel" className="social-video-section" aria-labelledby="social-video-heading">
       <div className="social-video-container">
         <header className="social-video-header">
-          <p className="social-video-eyebrow"><span /> Video resources <span /></p>
-          <h2 id="social-video-heading">Understanding Vaginismus Together</h2>
-          <p>Clear, compassionate answers about vaginismus, pelvic-floor health and your care journey — in short videos from The BirthWave care team.</p>
+          <p className="social-video-eyebrow"><span className="social-video-eyebrow-icon"><Instagram size={15} aria-hidden="true" /></span> Clinical insights · @thebirthwave</p>
+          <h2 id="social-video-heading">Watch: Understanding Vaginismus in Simple Words</h2>
+          <p>Short, compassionate breakdowns by Dr. Santoshi Nandigam and Dr. Adithi Nair explaining symptoms, involuntary spasms, and gentle recovery approaches.</p>
+          <a className="social-video-follow" href="https://www.instagram.com/thebirthwave" target="_blank" rel="noopener noreferrer">Follow @thebirthwave on Instagram <ExternalLink size={13} aria-hidden="true" /></a>
         </header>
 
         <div className="social-video-carousel-shell">
@@ -483,10 +422,6 @@ export const SocialVideoCarousel: React.FC = () => {
         <div className="social-video-footer-row">
           <span><VolumeX size={15} aria-hidden="true" /> Auto-playing previews are muted</span>
           <span>Tap any card to open the full video</span>
-          <div className="social-video-links">
-            <a href="https://www.instagram.com/thebirthwave" target="_blank" rel="noopener noreferrer"><Instagram size={15} /> Instagram <ExternalLink size={13} /></a>
-            <a href="https://www.youtube.com/@thebirthwaveclinic" target="_blank" rel="noopener noreferrer"><Youtube size={15} /> YouTube <ExternalLink size={13} /></a>
-          </div>
         </div>
         <p className="social-video-disclaimer">Educational videos provide general clinical awareness and do not replace an individual medical assessment.</p>
       </div>

@@ -10,6 +10,7 @@ import { WhenToConsiderConversation } from './components/WhenToConsiderConversat
 import { InteractiveAssessment } from './components/InteractiveAssessment';
 import { FirstConsultation } from './components/FirstConsultation';
 import { CareTeam } from './components/CareTeam';
+import { EducationalVideos } from './components/EducationalVideos';
 import { SocialVideoCarousel } from './components/SocialVideoCarousel';
 import { Testimonials } from './components/Testimonials';
 import { PrivacyMatters } from './components/PrivacyMatters';
@@ -90,6 +91,7 @@ export const App: React.FC = () => {
             <CareProgramme />
             <IndividualizedCare />
             <CareTeam />
+            <EducationalVideos />
             <Testimonials />
             <PrivacyMatters />
             <FAQSection />
